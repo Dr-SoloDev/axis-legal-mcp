@@ -3,6 +3,10 @@
 > **For hackathon judges and reviewers:** this document explains where Legal MCP
 > stands today, where it goes next, and — most importantly — who it is built
 > for and who remains in charge.
+>
+> **Canonical demo:** `demo.mp4` (61s, rendered slideshow with English
+> voice-over) at https://github.com/Dr-SoloDev/axis-legal-mcp — script in
+> `DEMO-SCRIPT.md`, paste-ready submission copy in `SUBMISSION.md`.
 
 ## Where we are today
 
@@ -18,10 +22,11 @@ After the hackathon, the project grows along a clear path — **domain by
 domain, jurisdiction by jurisdiction**:
 
 1. **Deepen Thailand first.** Wire the statute-retrieval layer
-   (`statute_search_by_uri`, specified in `TOOLS.md` §C), a deadline
-   calculator, and dedicated intake / contract-authority tools into the
-   server, so every legal claim can be traced to a current statutory
-   source instead of a memory snapshot.
+   (`statute_search_by_uri`, specified in `TOOLS.md` §C PROPOSED — not yet
+   implemented), the deadline calculator (`deadline_calculator`), and
+   dedicated intake / contract-authority tools (`intake_checklist`,
+   `contract_authority_check`) into the server, so every legal claim can be
+   traced to a current statutory source instead of a memory snapshot.
 2. **Add neighbouring jurisdictions.** Extend the same governed pattern —
    intake first, evidence-or-"unverified", authority checks, human review
    on every output — to additional countries, one legal system at a time.

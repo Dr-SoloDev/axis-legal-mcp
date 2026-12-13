@@ -1,13 +1,14 @@
 # DEMO SCRIPT — Legal MCP for AI Agents (Thai Corporate)
 **Track:** Tools & Toolkits for AI Agents · lablab Agent Stack 48
 **Runtime target:** 75 seconds (acceptable range 60–90s) · **Format:** 16:9, on-screen captions always on
+**Shipped demo:** `demo.mp4` — the canonical demo (61s, rendered slideshow with English voice-over), a condensed cut of this script. Scene timings below are the planned beats; they are compressed in the shipped cut. Repo: https://github.com/Dr-SoloDev/axis-legal-mcp
 **Language:** Narration EN (judges), on-screen contract example TH — captions in EN under every TH block
 **Rule for recording:** if the real tool names in `TOOLS.md` differ from the example names below, swap the names only — keep scene timing, captions, and outputs identical. Do not improvise new claims on camera.
 
 > **Tool-name placeholders used below** (replace from `TOOLS.md` before recording):
-> `legal_intake` · `legal_document_review` · `deadline_check` · every citation must carry an `evidence_uri`
+> `legal_intake` · `legal_document_review` · `deadline_check` (script shorthand for the PROPOSED `deadline_calculator`) · every citation must carry an `evidence_uri`
 >
-> **⚠ HONESTY CHECK (2026-12-13, after Architect's packaging landed):** the shipped `mcp_server.py` implements 4 tools — `legal_department_info`, `legal_list_matters`, `legal_create_review`, `legal_check_compliance`. The intake/review/deadline names in this script are the **governed-workflow concept names** (`TOOLS.md` §C PROPOSED: `intake_checklist`, `contract_authority_check`, `deadline_calculator`, `statute_search_by_uri`). Before recording: either (a) map Scene 2 commands to the real 4 tools where they fit (`legal_list_matters` → intake/matter, `legal_create_review` → review file, `legal_check_compliance` → checklist), or (b) keep the concept names and say on camera "workflow layer over these tools" — **never present a PROPOSED tool as a live call**. The FALLBACK section below (recorded output file) is the safe default.
+> **⚠ HONESTY CHECK (2026-12-13, after Architect's packaging landed):** the shipped `mcp_server.py` implements 4 tools — `legal_department_info`, `legal_list_matters`, `legal_create_review`, `legal_check_compliance`. The intake/review/deadline names in this script are the **governed-workflow concept names** shown on the shipped demo's tiles, not shipped tool names. Mapping to `TOOLS.md` §C PROPOSED (not yet implemented): `legal_intake` ≈ `intake_checklist`; `legal_document_review` ≈ the five-part review workflow over the shipped tools (authority part ≈ `contract_authority_check`); `deadline_check` ≈ `deadline_calculator`; statutory sources ≈ `statute_search_by_uri`. Before recording: either (a) map Scene 2 commands to the real 4 tools where they fit (`legal_list_matters` → intake/matter, `legal_create_review` → review file, `legal_check_compliance` → checklist), or (b) keep the concept names and say on camera "workflow layer over these tools" — **never present a PROPOSED tool as a live call**. The FALLBACK section below (recorded output file) is the safe default.
 
 ---
 
@@ -149,10 +150,12 @@ Legal MCP — tools for AI agents that handle Thai corporate legal work
 
 SoloCorp OS · Track: Tools & Toolkits for AI Agents
 ```
+**Director note (Scene 4 tiles):** the three tiles above (`legal_intake`, `legal_document_review`, `deadline_check`) are governed-workflow concept names, as shown in the shipped `demo.mp4` — not shipped tool names. The shipped server implements `legal_department_info`, `legal_list_matters`, `legal_create_review`, `legal_check_compliance` (see HONESTY CHECK above and `TOOLS.md` §C for the PROPOSED retrieval/deadline layer).
+
 **Narration:**
 > "Legal MCP: a toolkit for agents doing Thai corporate legal work — intake, evidence-backed review, and deadlines, with a hard safety boundary. Agents do the legwork. Lawyers make the decision."
 
-**End card hold:** project name + repo path (`hackathon/legal-mcp/`) + "Demo video — see SUBMISSION.md".
+**End card hold:** project name + canonical demo `demo.mp4` (61s, English voice-over) + repo https://github.com/Dr-SoloDev/axis-legal-mcp + "Demo video — see SUBMISSION.md".
 
 ---
 

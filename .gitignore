@@ -7,3 +7,4 @@ build/
 dist/
 legal_vault/
 .pytest_cache/
+narration-en.wav

@@ -3,10 +3,13 @@
 > Status: **EXISTING** = already in this repo's code · **PROPOSED** = newly proposed, not yet implemented
 > Common rule for every tool: `requires_human_review: true` — no tool approves/signs/gives final advice in place of a human
 > (per the original docstring at `axis_mcp/departments/legal_mcp.py:1-2`)
+>
+> **Shipped in this standalone repo:** `mcp_server.py` implements the 4 tools in §A over stdio (no LLM, no network calls). §B describes a template-vault server in the origin monorepo that is **not shipped in this repo**. §C tools are PROPOSED only.
+> **Canonical demo:** `demo.mp4` (61s, English voice-over) at https://github.com/Dr-SoloDev/axis-legal-mcp — script in `DEMO-SCRIPT.md`.
 
-## A. EXISTING — axis_mcp Legal department
+## A. EXISTING — axis_mcp Legal department (shipped here as `mcp_server.py`)
 
-File: `axis_mcp/departments/legal_mcp.py`
+Origin file: `axis_mcp/departments/legal_mcp.py` · Shipped standalone equivalent: `mcp_server.py` (same 4 tool names/signatures)
 
 | Tool | Purpose | Inputs | Outputs | Reference |
 |:-----|:--------|:-------|:--------|:----------|
@@ -20,7 +23,7 @@ Specialists declared in `legal_department_info` (`legal_mcp.py:39-41`):
 `legal-document-review` (contract review, risk) ·
 `legal-client-intake` (screening, conflict check) — these are roles in profiles, not separate tools
 
-## B. EXISTING — legal_vault MCP server (template vault)
+## B. EXISTING (origin monorepo, NOT shipped in this repo) — legal_vault MCP server (template vault)
 
 File: `legal_vault/mcp_server/server.py` · 8 Thai template sets in `legal_vault/templates/`
 (nda-mutual, nda-one-way, customer-agreement, consulting-agreement,
@@ -53,6 +56,6 @@ advisor-agreement-fast, ip-assignment, privacy-policy-pdpa, terms-of-service —
 - Template contents in `legal_vault/templates/*/th.md` were not opened this round (directory structure only, per instructions) — `get_document` is the proper entry point instead of raw reading
 
 ---
-*Source (repo): `profiles/13-legal/SOUL.md` (original — Tulya, 12 years/PDPA/licensing) ·
+*Sources (origin SoloCorp OS monorepo): `profiles/13-legal/SOUL.md` (original — Tulya, 12 years/PDPA/licensing) ·
 `axis_mcp/departments/legal_mcp.py` · `legal_vault/mcp_server/server.py` ·
-structure of `legal_vault/{templates,reviews,LEGAL.md}` — not committed per instructions*
+structure of `legal_vault/{templates,reviews,LEGAL.md}` — §B/origin paths above are not shipped in this standalone repo; the shipped server is `mcp_server.py` (§A). Canonical demo: `demo.mp4` (61s, English voice-over) at https://github.com/Dr-SoloDev/axis-legal-mcp*
