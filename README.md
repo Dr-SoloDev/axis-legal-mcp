@@ -92,6 +92,7 @@ legal-mcp/
 ├── TOOLS.md         # full tool catalog: EXISTING (the 4 above) + template-vault tools + PROPOSED (not yet implemented)
 ├── SOUL.md          # identity/scope of the Legal department (Tulya)
 ├── ROADMAP.md       # vision for judges: multi-jurisdiction roadmap + who this is for
+├── LICENSE          # MIT License
 └── .gitignore       # .venv, __pycache__, .env, legal_vault/ (runtime data)
 ```
 
