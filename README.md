@@ -1,5 +1,7 @@
 # ⚖️ Legal MCP — Standalone
 
+**Author:** Amnat Chaisirum · X: [@AChaisirum](https://x.com/AChaisirum)
+
 > **SoloCorp OS · Legal department (Tulya) split into a single standalone MCP server**
 >
 > This tool **records review requests** and **compliance checklists** for human review —
