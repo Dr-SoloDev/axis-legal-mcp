@@ -1,35 +1,35 @@
 # ⚖️ Legal MCP — Standalone
 
-> **SoloCorp OS · แผนกกฎหมาย (ตุลย์) แยกเป็นเซิร์ฟเวอร์ MCP ตัวเดียว รันได้ด้วยตัวเอง**
+> **SoloCorp OS · Legal department (Tulya) split into a single standalone MCP server**
 >
-> เครื่องมือนี้ **บันทึกคำขอตรวจทาน** และ **เช็คลิสต์ compliance** ให้มนุษย์ตรวจ —
-> มัน **ไม่ใช่ทนาย ไม่ให้คำปรึกษากฎหมายทางกฎหมาย ไม่เซ็น และไม่อนุมัติอะไรทั้งสิ้น**
-> ทุกผลลัพธ์มี `requires_human_review: true`
+> This tool **records review requests** and **compliance checklists** for human review —
+> it **is not a lawyer, does not provide legal advice, does not sign, and approves nothing at all**
+> Every result carries `requires_human_review: true`
 
-## นี่คืออะไร
+## What is this
 
-Legal MCP คือ department MCP ของ SoloCorp OS (ต้นฉบับ: `axis_mcp/departments/legal_mcp.py`)
-ที่แยกออกมาเป็น repo standalone สำหรับ hackathon / ใช้งานกับ MCP client ตัวใดก็ได้
-(Claude Desktop, OpenCode, agent framework อื่น ๆ) ผ่าน **stdio transport**
+Legal MCP is the Legal department MCP from SoloCorp OS (original: `axis_mcp/departments/legal_mcp.py`)
+extracted into a standalone repo for a hackathon / use with any MCP client
+(Claude Desktop, OpenCode, other agent frameworks) over **stdio transport**
 
-- 4 tools, ไม่มี LLM, ไม่มี network call, ไม่มีเก็บ secret/credential
-- `legal_create_review` เขียนไฟล์ `.md` template ลง `legal_vault/reviews/` พร้อม `sha256` ให้ตรวจย้อนหลังได้
-- ขอบเขตสิทธิ์: เขียนได้เฉพาะภายในโฟลเดอร์ reviews ที่กำหนด (กัน path traversal)
+- 4 tools, no LLM, no network calls, no storing of secrets/credentials
+- `legal_create_review` writes a `.md` template file to `legal_vault/reviews/` with a `sha256` so it can be verified after the fact
+- Permission scope: writes only inside the designated reviews folder (prevents path traversal)
 
-## ติดตั้งและรัน (3 คำสั่ง)
+## Install and run (3 commands)
 
 ```bash
-pip install .            # หรือไม่ติดตั้งก็ได้: pip install "mcp==2.3.0"
-python3 mcp_server.py    # รอ MCP client เชื่อมต่อทาง stdio (อย่าพิมพ์ใส่เทอร์มินัลนี้)
+pip install .            # or skip the install: pip install "mcp==2.3.0"
+python3 mcp_server.py    # waits for an MCP client to connect over stdio (do not type into this terminal)
 ```
 
-ทางเลือก — รันผ่าน venv สะอาด:
+Alternative — run through a clean venv:
 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install . && .venv/bin/legal-mcp
 ```
 
-## ให้ AI agent เรียกใช้ (MCP client config)
+## Let an AI agent call it (MCP client config)
 
 ```json
 {
@@ -45,19 +45,19 @@ python3 -m venv .venv && .venv/bin/pip install . && .venv/bin/legal-mcp
 }
 ```
 
-`LEGAL_MCP_WORKSPACE` ไม่ตั้งค่า = ใช้ `./legal_vault` ข้างโฟลเดอร์ที่รัน
-(agent ส่วนใหญ่ใช้รูปแบบ OpenCode: `command` + `args` + `env` แบบนี้ได้ตรง ๆ)
+If `LEGAL_MCP_WORKSPACE` is not set, it defaults to `./legal_vault` next to the folder it runs from
+(most agents accept this OpenCode-style `command` + `args` + `env` format directly)
 
 ## Tools
 
-| Tool | พารามิเตอร์ | ทำอะไร | คืนค่า |
+| Tool | Parameters | What it does | Returns |
 |:--|:--|:--|:--|
-| `legal_department_info` | — | ข้อมูลหัวหน้าแผนก (ตุลย์), ผู้เชี่ยวชาญ 3 คน, ขอบเขตงาน, data root | JSON string, `requires_human_review: true` |
-| `legal_list_matters` | `limit: int = 10` | รายการเรื่องกฎหมายปัจจุบัน (records เท่านั้น ไม่ใช่คำแนะนำ) | `{status, matters[], count, requires_human_review}` |
-| `legal_create_review` | `title: str`, `brief: str = ""` | สร้างไฟล์ `REVIEW-<slug>.md` ใน `legal_vault/reviews/` สถานะ **AWAITING HUMAN REVIEW** เสมอ | `{status, path, sha256, requires_human_review}` หรือ `{status:"error", error:"invalid_title"\|"write_out_of_bounds"}` |
-| `legal_check_compliance` | `items_csv: str` เช่น `"soc2, iso27001, pdpa"` | แปลงรายการเป็นเช็คลิสต์ — ทุกข้อ verdict = `requires_human_review` | `{status, checklist[], count, requires_human_review}` หรือ `{error:"empty_items"}` |
+| `legal_department_info` | — | Department head info (Tulya), the 3 specialists, scope of work, data root | JSON string, `requires_human_review: true` |
+| `legal_list_matters` | `limit: int = 10` | Current legal matters list (records only, not advice) | `{status, matters[], count, requires_human_review}` |
+| `legal_create_review` | `title: str`, `brief: str = ""` | Creates a `REVIEW-<slug>.md` file in `legal_vault/reviews/`, always with **AWAITING HUMAN REVIEW** status | `{status, path, sha256, requires_human_review}` or `{status:"error", error:"invalid_title"\|"write_out_of_bounds"}` |
+| `legal_check_compliance` | `items_csv: str` e.g. `"soc2, iso27001, pdpa"` | Turns the list into a checklist — every item's verdict is `requires_human_review` | `{status, checklist[], count, requires_human_review}` or `{error:"empty_items"}` |
 
-ตัวอย่างผลลัพธ์ของ `legal_check_compliance("soc2, iso27001")`:
+Example output of `legal_check_compliance("soc2, iso27001")`:
 
 ```json
 {"status": "ok", "department": "legal",
@@ -67,34 +67,34 @@ python3 -m venv .venv && .venv/bin/pip install . && .venv/bin/legal-mcp
  "count": 2, "requires_human_review": true}
 ```
 
-## ขอบเขตความปลอดภัย (Safety boundary)
+## Safety boundary
 
-- ❌ **ไม่ใช่ทนาย** — ไม่ให้คำปรึกษากฎหมาย, ไม่ตีความกฎหมายแทนผู้เชี่ยวชาญ
-- ❌ **ไม่เซ็น / ไม่อนุมัติ / ไม่ publish** — ไฟล์ที่สร้างขึ้นเป็น template
-  สถานะ `AWAITING HUMAN REVIEW (this tool never approves)` เท่านั้น
-- ✅ **Evidence-required** — ทุกการสร้าง review มี `sha256` ของเนื้อไฟล์กำกับ
-  ตรวจซ้ำได้ว่าไฟล์ไม่ถูกแก้หลังสร้าง
-- ✅ **Least privilege** — เขียนได้เฉพาะใต้ `legal_vault/reviews/`
-  (slug จำกัด `[A-Za-z0-9_-]{1,64}` + เช็ค `is_relative_to` กัน traversal)
-- ✅ **Local-first, offline** — stdlib + MCP SDK เท่านั้น ไม่มี network, ไม่ถือ API key
+- ❌ **Not a lawyer** — does not provide legal advice, does not interpret the law on a specialist's behalf
+- ❌ **Does not sign / approve / publish** — created files are templates with
+  `AWAITING HUMAN REVIEW (this tool never approves)` status only
+- ✅ **Evidence-required** — every review creation carries the `sha256` of the file content,
+  so it can be re-verified that the file was not altered after creation
+- ✅ **Least privilege** — writes only under `legal_vault/reviews/`
+  (slug limited to `[A-Za-z0-9_-]{1,64}` + an `is_relative_to` check prevents traversal)
+- ✅ **Local-first, offline** — stdlib + MCP SDK only, no network, holds no API keys
 
-**ก่อนใช้เอกสารใด ๆ จากเซิร์ฟเวอร์นี้จริง ต้องผ่านการตรวจโดยทนาย/ผู้เชี่ยวชาญมนุษย์ก่อนเสมอ**
+**Before using any document from this server for real work, it must always pass review by a lawyer / human specialist first**
 
-## โครงสร้างโปรเจกต์
+## Project structure
 
 ```
 legal-mcp/
-├── mcp_server.py    # เซิร์ฟเวอร์ทั้งหมด (4 tools, stdio) — standalone, ไม่มี business logic อื่น
-├── pyproject.toml   # name=legal-mcp, dependency เดียว: mcp==2.3.0 (Python >=3.10)
-├── README.md        # ไฟล์นี้
-├── TOOLS.md         # tool catalog เต็ม: EXISTING (4 ตัวด้านบน) + template-vault tools + PROPOSED (ยังไม่ implement)
-├── SOUL.md          # ตัวตน/ขอบเขตของแผนกกฎหมาย (ตุลย์)
+├── mcp_server.py    # the entire server (4 tools, stdio) — standalone, no other business logic
+├── pyproject.toml   # name=legal-mcp, single dependency: mcp==2.3.0 (Python >=3.10)
+├── README.md        # this file
+├── TOOLS.md         # full tool catalog: EXISTING (the 4 above) + template-vault tools + PROPOSED (not yet implemented)
+├── SOUL.md          # identity/scope of the Legal department (Tulya)
 └── .gitignore       # .venv, __pycache__, .env, legal_vault/ (runtime data)
 ```
 
-## ที่มา
+## Provenance
 
-แยกจาก SoloCorp OS (`axis_mcp/departments/legal_mcp.py`) — เป็น faithful thin
-re-implementation: signature, JSON shape และข้อความด้านความปลอดภัยเหมือนต้นฉบับทุกตัว
-ส่วนที่ตัดออกคือ import ที่ผูกกับ monorepo (`axis_mcp.paths` / `bus_store` /
-`runtime_freshness`) แทนด้วย env workspace + stdlib `json`
+Extracted from SoloCorp OS (`axis_mcp/departments/legal_mcp.py`) — a faithful thin
+re-implementation: signatures, JSON shapes, and safety wording are identical to the original in every case.
+The parts removed are the imports tied to the monorepo (`axis_mcp.paths` / `bus_store` /
+`runtime_freshness`), replaced with an env workspace + stdlib `json`

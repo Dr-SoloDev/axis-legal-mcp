@@ -17,7 +17,7 @@
 **On-screen text (exact):**
 ```
 Generic AI agent:
-"ตามมาตรา 1287 ประมวลกฎหมายแพ่งและพาณิชย์ ผู้มีอำนาจลงนามคือ..."
+"Under Section 1287 of the Civil and Commercial Code, the person authorized to sign is..." (Thai original shown in the demo video)
 ❌ Section number invented — never checked
 ❌ Authority to sign never verified
 ❌ Nobody asks who the client actually is

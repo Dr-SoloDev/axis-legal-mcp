@@ -67,7 +67,7 @@ def legal_department_info() -> str:
             "runtime": {"mode": "standalone", "restart_required": False},
             "head": {
                 "id": "legal-tulya",
-                "name": "ตุลย์ (Tulya)",
+                "name": "Tulya",
                 "role": "Head of Legal",
                 "profile": "profiles/13-legal/SOUL.md",
             },
