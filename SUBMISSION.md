@@ -75,9 +75,9 @@ Standalone MCP server (Python, stdio transport, `mcp_server.py`), usable by any 
 **Solo** — built by one developer with an AI-agent organisation (SoloCorp OS / AXIS): design, server packaging, legal-workflow definitions, demo, and submission. Operator: Dr.solodev.
 
 ## Links (fill at submit time)
-- Demo video: 【FILL: lablab video URL or repo `demo.mp4` link】
-- Code: 【FILL: repo URL + `hackathon/legal-mcp/` path】
-- How to run: 【FILL: 3-line quickstart from README】
+- Demo video: https://github.com/Dr-SoloDev/axis-legal-mcp/blob/main/demo.mp4 (61s, rendered slideshow with Thai VO; English narration script in DEMO-SCRIPT.md)
+- Code: https://github.com/Dr-SoloDev/axis-legal-mcp
+- How to run: `pip install .` then `python3 mcp_server.py` (stdio MCP server; or use the `legal-mcp` entrypoint)
 
 ## Honest limitations (stronger with judges than hiding them)
 - Evidence coverage is only as good as the sources wired in; anything without a source is labelled UNVERIFIED by design (that labelling *is* the feature).
