@@ -47,7 +47,7 @@ Every review returns in one fixed, five-part, attorney-ready format: **Summary �
 ## Track justification — "Tools & Toolkits for AI Agents"
 Legal MCP is not an end-user legal app and not a chatbot. It is **infrastructure other agents call**: a standalone MCP server exposing governed legal tools (intake, document review, deadline extraction, evidence citation) with typed I/O, refusal semantics, and an evidence contract. Any MCP-compatible agent can attach it and immediately inherit safe legal-work behaviour — the same way a database toolkit lets an agent query safely instead of guessing. The value is in the tool definitions and their guardrails, which is exactly this track.
 
-## Tools included — implemented in this server (`mcp_server.py`, 4 tools, stdio)
+## Tools included — implemented in this server (`mcp_server.py`, 7 tools, stdio; v1.1)
 
 | Tool | What it does | Key guardrail |
 |:--|:--|:--|
@@ -55,6 +55,9 @@ Legal MCP is not an end-user legal app and not a chatbot. It is **infrastructure
 | `legal_list_matters` | Lists legal matters from the matter store (records only) | Records only — no advice, no conclusions |
 | `legal_create_review` | Creates a review-request file (template) with SHA-256, **never approves** | Write-bounded to the reviews root; template ≠ approval |
 | `legal_check_compliance` | Records a compliance checklist; every item flagged `requires_human_review` | A checklist entry is never a pass/fail verdict by the server |
+| `intake_checklist` *(v1.1)* | Structured intake questions with provided/missing state per answer | Advisory only — captures facts, gives no opinion |
+| `contract_authority_check` *(v1.1)* | Checks signer/affidavit/seal/board/POA presence; incomplete authority flagged `unverified` | Presence of documents ≠ legal validity; attorney verifies |
+| `evasion_refusal_check` *(v1.1)* | Advisory pattern check (EN + Thai terms) for backdating/concealment/nominee/falsification requests | Flagged → refuse drafting + lawful alternative; clean match is not a clearance |
 
 **Governed workflow on top of these tools** (SOUL.md protocol, shown in the demo): intake facts first → authority & conflict checks → five-part attorney-ready output (summary · risk by severity · evidence · authority · next steps) → deadline alerts. Every legal claim carries an `evidence_uri` or is labelled **UNVERIFIED** — no section number is ever invented. Evasion/backdated/concealment drafting requests are refused with a lawful alternative offered.
 

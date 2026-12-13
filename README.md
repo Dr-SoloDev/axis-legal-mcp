@@ -4,7 +4,7 @@
 [![Python](https://img.shields.io/badge/Python-%3E%3D3.10-blue?style=flat-square)](pyproject.toml)
 [![MCP](https://img.shields.io/badge/MCP-stdio-orange?style=flat-square)](#mcp-client-config)
 [![lablab](https://img.shields.io/badge/lablab-Agent%20Stack%2048-lightgrey?style=flat-square)](#demo)
-[![Tools](https://img.shields.io/badge/tools-4-%23FF6B35?style=flat-square)](#tools)
+[![Tools](https://img.shields.io/badge/tools-7-%23FF6B35?style=flat-square)](#tools)
 
 A standalone MCP server that records legal review requests and compliance
 checklists for human review — over stdio, with no LLM and no network calls.
@@ -44,7 +44,7 @@ Legal MCP is the Legal department MCP from SoloCorp OS (original:
 hackathon / use with any MCP client (Claude Desktop, OpenCode, other agent
 frameworks) over **stdio transport**.
 
-- 4 tools, no LLM, no network calls, no storing of secrets/credentials
+- 7 tools (v1.1), no LLM, no network calls, no storing of secrets/credentials
 - `legal_create_review` writes a `.md` template file to
   `legal_vault/reviews/` with a `sha256`, so it can be verified after the fact
 - Permission scope: writes only inside the designated reviews folder
@@ -90,9 +90,12 @@ the folder it runs from (most agents accept this OpenCode-style `command` +
 | Tool | Inputs | What it does | Returns |
 |:-----|:-------|:-------------|:--------|
 | `legal_department_info` | — | Department head info (Tulya), the 3 specialists, scope of work, data root | JSON string, `requires_human_review: true` |
-| `legal_list_matters` | `limit: int = 10` | Current legal matters list (records only, not advice) | `{status, matters[], count, requires_human_review}` |
+| `legal_list_matters` | `limit: int = 10` | Matters read from `<workspace>/matters.json` (records only, not advice; empty/invalid store reported honestly, no sample fallback) | `{status, matters[], count, source, requires_human_review}` |
 | `legal_create_review` | `title: str`, `brief: str = ""` | Creates a `REVIEW-<slug>.md` file in `legal_vault/reviews/`, always with **AWAITING HUMAN REVIEW** status | `{status, path, sha256, requires_human_review}` or `{status:"error", error:"invalid_title"\|"write_out_of_bounds"}` |
 | `legal_check_compliance` | `items_csv: str`, e.g. `"soc2, iso27001, pdpa"` | Turns the list into a checklist — every item's verdict is `requires_human_review` | `{status, checklist[], count, requires_human_review}` or `{error:"empty_items"}` |
+| `intake_checklist` *(v1.1)* | 11 optional fields (client, counterparty, matter, business type, entity type, capital, employees, foreign shareholders/directors, personal data, government contracts, looming deadline) | Returns the structured intake questions with each answer marked `provided`/`missing` — advisory only, no opinion given | `{status, checklist[], missing_count, requires_human_review}` |
+| `contract_authority_check` *(v1.1)* | `signer_name`, `signer_role`, `authorised_signers[]`, affidavit/seal/board-approval/POA presence flags, `counterparty` | Checks which authority documents are present; incomplete or unverifiable authority is flagged `unverified`, never assumed | `{status, checks[], authority_status, requires_human_review}` |
+| `evasion_refusal_check` *(v1.1)* | `request_text: str` | Advisory pattern check (EN + Thai terms): flags possible evasion/backdating/nominee/falsification requests so drafting is refused and a lawful alternative offered; a clean match is **not** a legal clearance | `{status, risk_flag, matched_patterns[], advisory: true, requires_human_review}` |
 
 Full tool catalog, including template-vault tools and proposed (not yet
 implemented) tools: [`TOOLS.md`](TOOLS.md).
@@ -134,7 +137,7 @@ pass review by a lawyer / human specialist first.**
 
 ```text
 legal-mcp/
-├── mcp_server.py       # the entire server (4 tools, stdio) — standalone, no other business logic
+├── mcp_server.py       # the entire server (7 tools, stdio) — standalone, no other business logic
 ├── pyproject.toml      # name=legal-mcp, single dependency: mcp==2.3.0 (Python >=3.10)
 ├── README.md           # this file
 ├── TOOLS.md            # full tool catalog: EXISTING (the 4 above) + template-vault tools + PROPOSED (not yet implemented)
