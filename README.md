@@ -89,8 +89,16 @@ legal-mcp/
 ├── README.md        # this file
 ├── TOOLS.md         # full tool catalog: EXISTING (the 4 above) + template-vault tools + PROPOSED (not yet implemented)
 ├── SOUL.md          # identity/scope of the Legal department (Tulya)
+├── ROADMAP.md       # vision for judges: multi-jurisdiction roadmap + who this is for
 └── .gitignore       # .venv, __pycache__, .env, legal_vault/ (runtime data)
 ```
+
+## Vision and roadmap (for reviewers)
+Today this build covers **Thai corporate law only** — a deliberate hackathon-time
+scoping decision. The roadmap grows **specialist legal agent teams per
+jurisdiction**, deepening Thailand first. Legal MCP is **not** a replacement
+for lawyers: its ideal user is the lawyer (or the prepared layperson) who
+stays in charge of every decision. Full statement: [`ROADMAP.md`](ROADMAP.md).
 
 ## Provenance
 
