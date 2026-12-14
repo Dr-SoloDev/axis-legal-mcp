@@ -159,6 +159,9 @@ Workspace layout (`LEGAL_MCP_WORKSPACE` || `SOLOCORP_WORKSPACE` ||
 
 ## Safety rules
 
+> *"We don't choose the fastest path — we choose the safest path.
+> Speed without control, in business, is catastrophe."*
+
 > **Not a lawyer. Never signs. Approves nothing.**
 > Everything this server returns carries `requires_human_review: true`.
 > Created files are templates with
