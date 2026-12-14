@@ -161,6 +161,11 @@ Workspace layout (`LEGAL_MCP_WORKSPACE` || `SOLOCORP_WORKSPACE` ||
 
 > *"We don't choose the fastest path — we choose the safest path.
 > Speed without control, in business, is catastrophe."*
+>
+> *"Having brakes doesn't slow us down — it lets us dare to accelerate
+> faster, because we know we can stop ourselves at any moment. It may
+> not be the safest way, but we remain in control. The decision stays
+> with us."*
 
 > **Not a lawyer. Never signs. Approves nothing.**
 > Everything this server returns carries `requires_human_review: true`.
