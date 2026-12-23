@@ -208,6 +208,14 @@ legal-mcp/
 └── .gitignore          # .venv, __pycache__, .env, legal_vault/ (runtime data)
 ```
 
+## Agent Stack 48
+
+**AXIS Legal MCP** — submitted to Agent Stack 48 (AI Agents & Tools Hackathon).
+
+![Agent Stack 48 photo](media/agent-stack-48-photo.jpg)
+
+<p><img src="media/agent-stack-48-certificate.jpg" alt="Agent Stack 48 certificate" width="720"></p>
+
 ## Vision and roadmap
 
 Today this build covers **Thai corporate law only** — a deliberate hackathon-time
